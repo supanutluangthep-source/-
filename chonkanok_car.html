@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chonkanok Car - ระบบอู่ซ่อมรถครบวงจร ติดตามสถานะรถแบบ real-time ขอใบเสนอราคาออนไลน์ ซ่อมรถดี ซ่อมรถให้เสร็จ">
+<meta name="keywords" content="อู่ซ่อมรถ,ซ่อมรถ,ประกัน,พ่นสี,ซ่อมตัวถัง,Chonkanok,ระบบจัดการอู่,ติดตามสถานะรถ">
+<meta name="author" content="Chonkanok Car">
+<meta name="theme-color" content="#E05A1A">
+<meta property="og:title" content="Chonkanok Car - ระบบอู่ซ่อมรถ">
+<meta property="og:description" content="ระบบจัดการอู่ซ่อมรถพร้อมสิ่งอำนวยความสะดวก ติดตามสถานะรถเรียลไทม์">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<title>Chonkanok Car — ระบบอู่ซ่อมรถ</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Chonkanok Car",
+  "description": "ระบบอู่ซ่อมรถครบวงจร พร้อมระบบติดตามสถานะรถแบบ real-time",
+  "telephone": "092-267-9076",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 ถนนพหลโยธิน",
+    "addressLocality": "จตุจักร",
+    "addressRegion": "กรุงเทพ",
+    "postalCode": "10900",
+    "addressCountry": "TH"
+  },
+  "url": "https://chonkanok.local",
+  "image": "🚗",
+  "areaServed": "Bangkok, Thailand",
+  "knowsAbout": ["auto repair", "car service", "painting", "insurance claim"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Base ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --orange:#E05A1A;--orange-light:#FDF0EA;--orange-mid:#F5A276;
+  --dark:#1C1C1E;--dark2:#3A3A3C;--dark3:#6B6B7B;
+  --bg:#F5F4F0;--surface:#FFFFFF;--surface2:#FAFAF8;
+  --border:#E5E4DF;--border2:#D0CFC9;
+  --green:#00A86B;--green-light:#E6F7F2;
+  --blue:#1A73E8;--blue-light:#E8F0FE;
+  --amber:#F59E0B;--amber-light:#FEF3C7;
+  --red:#DC2626;--red-light:#FEE2E2;
+  --radius:10px;--radius-lg:16px;--radius-xl:24px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);
+  --shadow-md:0 4px 24px rgba(0,0,0,.10);
+}
+html,body{height:100%;font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--dark);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-weight:600;line-height:1.3}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;outline:none;border:none}
+input,select,textarea{width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--dark);transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(224,90,26,.12)}
+input::placeholder{color:var(--dark3)}
+label{display:block;font-size:13px;font-weight:500;color:var(--dark2);margin-bottom:5px}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 20px;border-radius:var(--radius);font-weight:500;cursor:pointer;transition:.15s;border:1.5px solid transparent;font-size:14px;white-space:nowrap}
+.btn-primary{background:var(--orange);color:#fff;border-color:var(--orange)}
+.btn-primary:hover{background:#C44D14}
+.btn-secondary{background:var(--surface);color:var(--dark);border-color:var(--border)}
+.btn-secondary:hover{border-color:var(--border2);background:var(--surface2)}
+.btn-ghost{background:transparent;color:var(--dark3);border-color:transparent;padding:8px 14px}
+.btn-ghost:hover{background:var(--surface2);color:var(--dark)}
+.btn-danger{background:var(--red-light);color:var(--red);border-color:rgba(220,38,38,.2)}
+.btn-danger:hover{background:var(--red);color:#fff}
+.btn-lg{padding:13px 28px;font-size:16px;border-radius:12px}
+.btn-sm{padding:6px 13px;font-size:13px;border-radius:8px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ── Cards ── */
+.card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:24px;box-shadow:var(--shadow)}
+.card-sm{padding:16px;border-radius:var(--radius)}
+
+/* ── Status Badges ── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.01em}
+.badge-open{background:var(--blue-light);color:var(--blue)}
+.badge-waiting{background:var(--amber-light);color:#92400E}
+.badge-repair{background:var(--orange-light);color:var(--orange)}
+.badge-qc{background:#F3E8FF;color:#7C3AED}
+.badge-ready{background:var(--green-light);color:var(--green)}
+.badge-gray{background:var(--surface2);color:var(--dark3);border:1px solid var(--border)}
+
+/* ── Pages & Routing ── */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ══════════════════════════════════════
+   CUSTOMER PAGES
+══════════════════════════════════════ */
+
+/* ── Customer Nav ── */
+.cust-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.cust-nav-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--dark)}
+.cust-nav-logo span{color:var(--orange)}
+.cust-nav-links{display:flex;align-items:center;gap:4px}
+
+/* ── Hero ── */
+.hero{padding:120px 24px 64px;max-width:640px;margin:0 auto;text-align:center}
+.hero-tag{display:inline-block;background:var(--orange-light);color:var(--orange);font-size:13px;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:20px}
+.hero h1{font-size:clamp(28px,5vw,46px);font-weight:700;color:var(--dark);line-height:1.15;margin-bottom:16px}
+.hero h1 .accent{color:var(--orange)}
+.hero p{font-size:16px;color:var(--dark3);margin-bottom:36px;line-height:1.7}
+.search-box{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-xl);padding:8px 8px 8px 20px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow-md)}
+.search-box input{border:none;font-size:16px;flex:1;background:transparent;padding:8px 0}
+.search-box input:focus{box-shadow:none;border:none}
+.search-box .btn{border-radius:14px;padding:10px 22px}
+.hero-actions{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+
+/* ── Quick Info Cards ── */
+.info-grid{max-width:900px;margin:0 auto 80px;padding:0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.info-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:24px}
+.info-card-icon{width:44px;height:44px;border-radius:12px;background:var(--orange-light);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.info-card h3{font-size:15px;margin-bottom:6px}
+.info-card p{font-size:13px;color:var(--dark3);line-height:1.6}
+
+/* ── Status Tracker ── */
+.status-page{padding:80px 24px 60px;max-width:680px;margin:0 auto}
+.status-back{display:inline-flex;align-items:center;gap:6px;color:var(--dark3);font-size:14px;margin-bottom:24px;cursor:pointer}
+.status-back:hover{color:var(--dark)}
+.status-header{margin-bottom:28px}
+.status-header h2{font-size:22px;margin-bottom:4px}
+.status-header p{font-size:14px;color:var(--dark3)}
+
+/* Progress Track */
+.progress-track{position:relative;margin:0 0 32px;padding:28px 0}
+.progress-line{position:absolute;top:50%;left:20px;right:20px;height:3px;background:var(--border);transform:translateY(-24px)}
+.progress-fill{position:absolute;top:0;left:0;height:100%;background:var(--orange);border-radius:2px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.progress-steps{display:flex;justify-content:space-between;position:relative;z-index:1}
+.progress-step{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1}
+.step-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;transition:.3s;border:3px solid var(--border);background:var(--surface);color:var(--dark3);flex-shrink:0}
+.step-dot.done{background:var(--orange);border-color:var(--orange);color:#fff}
+.step-dot.active{background:var(--surface);border-color:var(--orange);color:var(--orange);box-shadow:0 0 0 4px rgba(224,90,26,.15)}
+.step-label{font-size:11px;color:var(--dark3);text-align:center;line-height:1.3;max-width:64px}
+.step-label.active{color:var(--orange);font-weight:600}
+.step-label.done{color:var(--dark2);font-weight:500}
+
+/* Car Status Card */
+.status-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden;margin-bottom:16px}
+.status-card-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.status-card-body{padding:24px}
+.info-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-row .label{font-size:13px;color:var(--dark3);width:120px;flex-shrink:0;padding-top:1px}
+.info-row .value{font-size:14px;font-weight:500;flex:1}
+.note-box{background:var(--orange-light);border-radius:var(--radius);padding:14px 16px;margin-top:16px}
+.note-box p{font-size:13px;color:#7C2D0A;line-height:1.6}
+
+/* ── Quote Form ── */
+.quote-page{padding:80px 24px 60px;max-width:720px;margin:0 auto}
+.quote-section{margin-bottom:28px}
+.quote-section-title{font-size:13px;font-weight:600;color:var(--dark3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid.cols-3{grid-template-columns:1fr 1fr 1fr}
+.form-full{grid-column:1/-1}
+.damage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.damage-chip{padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);text-align:center;font-size:13px;cursor:pointer;transition:.15s;user-select:none}
+.damage-chip:hover{border-color:var(--orange);background:var(--orange-light)}
+.damage-chip.selected{background:var(--orange-light);border-color:var(--orange);color:var(--orange);font-weight:600}
+.quote-success{text-align:center;padding:48px 24px}
+.quote-success .icon{font-size:52px;margin-bottom:16px}
+.quote-success h2{font-size:22px;margin-bottom:8px}
+.quote-success p{color:var(--dark3);margin-bottom:24px}
+
+/* ══════════════════════════════════════
+   STAFF PAGES
+══════════════════════════════════════ */
+
+/* ── Staff Layout ── */
+.staff-layout{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--dark);color:#fff;flex-shrink:0;display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:50;transition:transform .3s}
+.sidebar-logo{padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sidebar-logo-title{font-size:17px;font-weight:700;color:#fff}
+.sidebar-logo-title span{color:var(--orange)}
+.sidebar-logo-sub{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px}
+.sidebar-nav{flex:1;padding:12px 8px;overflow-y:auto}
+.nav-section-label{font-size:10px;font-weight:600;color:rgba(255,255,255,.3);letter-spacing:.08em;text-transform:uppercase;padding:12px 12px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:14px;color:rgba(255,255,255,.6);cursor:pointer;transition:.15s;margin-bottom:2px}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav-item.active{background:var(--orange);color:#fff}
+.nav-item .nav-icon{font-size:17px;width:20px;text-align:center;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--orange);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+.nav-badge.gray{background:rgba(255,255,255,.15);color:rgba(255,255,255,.7)}
+.sidebar-bottom{padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+.sidebar-user{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.user-info-name{font-size:13px;font-weight:600;color:#fff}
+.user-info-role{font-size:11px;color:rgba(255,255,255,.4)}
+.staff-main{margin-left:220px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.staff-topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40}
+.topbar-title{font-size:16px;font-weight:600;color:var(--dark)}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.staff-content{padding:28px;flex:1}
+
+/* ── Dashboard ── */
+.metrics-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:28px}
+.metric{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:20px;cursor:pointer;transition:.15s}
+.metric:hover{border-color:var(--border2)}
+.metric-label{font-size:12px;color:var(--dark3);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.metric-value{font-size:28px;font-weight:700;color:var(--dark);line-height:1}
+.metric-sub{font-size:12px;color:var(--dark3);margin-top:5px}
+.metric.accent-orange .metric-value{color:var(--orange)}
+.metric.accent-green .metric-value{color:var(--green)}
+.metric.accent-amber .metric-value{color:var(--amber)}
+
+/* ── Tables ── */
+.table-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden}
+.table-card-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.table-card-title{font-size:15px;font-weight:600}
+.table-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.filter-chip{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--dark3);transition:.15s}
+.filter-chip:hover{border-color:var(--border2);color:var(--dark)}
+.filter-chip.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+.search-input-wrap{position:relative}
+.search-input-wrap input{padding-left:34px;width:200px}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--dark3);font-size:16px;pointer-events:none}
+table{width:100%;border-collapse:collapse}
+thead th{font-size:12px;font-weight:600;color:var(--dark3);text-align:left;padding:10px 16px;background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--surface2)}
+.job-number{font-family:monospace;font-weight:700;font-size:13px;color:var(--dark)}
+.license-plate{background:var(--dark);color:#fff;font-weight:700;font-size:12px;padding:3px 8px;border-radius:5px;display:inline-block;letter-spacing:.05em}
+.clickable{cursor:pointer}
+.clickable:hover{text-decoration:underline;color:var(--orange)}
+
+/* ── Job Detail Panel ── */
+.job-detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:flex-start;justify-content:flex-end}
+.job-detail-overlay.open{display:flex}
+.job-detail-panel{background:var(--surface);width:min(520px,100vw);height:100vh;overflow-y:auto;display:flex;flex-direction:column;box-shadow:-4px 0 24px rgba(0,0,0,.12)}
+.jdp-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);z-index:1}
+.jdp-body{padding:24px;flex:1}
+.jdp-section{margin-bottom:24px}
+.jdp-section-title{font-size:12px;font-weight:600;color:var(--dark3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+.status-selector{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.status-option{padding:10px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:13px;cursor:pointer;transition:.15s;text-align:center}
+.status-option:hover{border-color:var(--border2)}
+.status-option.selected{border-color:var(--orange);background:var(--orange-light);color:var(--orange);font-weight:600}
+.link-box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;display:flex;align-items:center;gap:8px;margin-top:8px}
+.link-box code{font-size:12px;flex:1;word-break:break-all;color:var(--dark2)}
+
+/* ── Login ── */
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px}
+.login-card{background:var(--surface);border-radius:var(--radius-xl);border:1px solid var(--border);padding:40px;width:100%;max-width:380px;box-shadow:var(--shadow-md)}
+.login-logo{text-align:center;margin-bottom:32px}
+.login-logo-icon{width:56px;height:56px;background:var(--orange);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px}
+.login-logo h1{font-size:20px;font-weight:700}
+.login-logo p{font-size:13px;color:var(--dark3);margin-top:4px}
+.login-form{display:flex;flex-direction:column;gap:16px}
+.login-error{background:var(--red-light);border:1px solid rgba(220,38,38,.2);border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--red);display:none}
+.login-hint{font-size:12px;color:var(--dark3);text-align:center;margin-top:12px}
+
+/* ── Utilities ── */
+.flex{display:flex}.flex-center{display:flex;align-items:center}.gap-4{gap:4px}.gap-8{gap:8px}.gap-12{gap:12px}.gap-16{gap:16px}
+.mt-4{margin-top:4px}.mt-8{margin-top:8px}.mt-12{margin-top:12px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}
+.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}.mb-24{margin-bottom:24px}
+.text-sm{font-size:13px}.text-xs{font-size:12px}.text-muted{color:var(--dark3)}
+.font-mono{font-family:monospace}.font-bold{font-weight:700}.font-medium{font-weight:500}
+.divider{border:none;border-top:1px solid var(--border);margin:20px 0}
+.empty-state{text-align:center;padding:48px 24px;color:var(--dark3)}
+.empty-state .empty-icon{font-size:40px;margin-bottom:12px}
+.empty-state p{font-size:14px}
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--dark);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;animation:slideUp .3s ease;box-shadow:var(--shadow-md)}
+.toast.success{background:var(--green)}
+.toast.error{background:var(--red)}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ── Logo SVG ── */
+.logo-svg{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;background:var(--orange);border-radius:8px;font-size:20px;margin-right:8px;flex-shrink:0}
+
+/* ── Quote Sidebar Preview ── */
+.quote-layout{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.quote-preview{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:24px;position:sticky;top:80px}
+.estimate-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.estimate-row:last-child{border-bottom:none}
+.estimate-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 0;font-weight:700;font-size:16px}
+
+/* Mobile responsive */
+@media(max-width:768px){
+  .staff-layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:relative;flex-direction:row;flex-wrap:wrap}
+  .staff-main{margin-left:0}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid.cols-3{grid-template-columns:1fr 1fr}
+  .quote-layout{grid-template-columns:1fr}
+  .quote-preview{position:static}
+  .search-box{flex-direction:column;border-radius:var(--radius-lg)}
+  .search-box .btn{width:100%}
+}
+@media(max-width:480px){
+  .metrics-row{grid-template-columns:1fr 1fr}
+  .damage-grid{grid-template-columns:1fr 1fr}
+  .form-grid.cols-3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+  <main style="max-width:980px;margin:120px auto 60px;padding:24px;background:var(--surface);border-radius:12px;box-shadow:var(--shadow);">
+    <header style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+      <div class="logo-svg">🚗</div>
+      <div>
+        <h1 style="margin:0;font-size:20px">Chonkanok Car — ระบบอู่ซ่อมรถ</h1>
+        <p style="margin:4px 0 0;color:var(--dark3)">ตัวอย่างเพจทดสอบ (head & styles provided)</p>
+      </div>
+    </header>
+    <section>
+      <p>ไฟล์นี้ถูกอัปโหลดเพื่อให้เข้าถึงผ่าน URL สาธารณะ (raw / blob).</p>
+      <p style="color:var(--dark3);font-size:13px">หากต้องการให้เป็นเว็บที่แสดงผลแบบเต็ม (ใช้ GitHub Pages) ให้บอกผม ผมจะเปิดการตั้งค่าให้หรือแนะนำขั้นตอนต่อไป</p>
+    </section>
+  </main>
+</body>
+</html>
